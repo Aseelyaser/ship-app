@@ -7,6 +7,9 @@
 
 # testing
 /coverage
+/playwright/test-results
+/playwright/playwright-report
+/playwright/blob-report
 
 # next.js
 /.next/
