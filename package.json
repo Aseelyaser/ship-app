@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "start": "node build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test:e2e": "playwright test --config=playwright/playwright.config.ts",
+    "test:e2e:ui": "playwright test --config=playwright/playwright.config.ts --ui",
     "setup": "prisma generate && prisma db push && prisma db seed",
     "seed": "prisma db seed",
     "ingest": "tsx scripts/ingest.ts",
@@ -33,6 +35,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "1.52.0",
     "@sveltejs/adapter-node": "^5.5.7",
     "@sveltejs/kit": "^2.70.2",
     "@sveltejs/vite-plugin-svelte": "^7.2.0",

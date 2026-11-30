@@ -58,7 +58,10 @@
   <title>Sign Up - My Shipments</title>
 </svelte:head>
 
-<div class="min-h-screen bg-background flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div
+  data-testid="register-page"
+  class="min-h-screen bg-background flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8"
+>
   <div class="max-w-2xl w-full space-y-8">
     <div>
       <span class="mx-auto block w-14 text-primary"><QacartMark /></span>
@@ -86,6 +89,7 @@
             </label>
             <input
               id="email"
+              data-testid="register-email"
               type="email"
               autocomplete="email"
               required
@@ -99,6 +103,7 @@
             </label>
             <input
               id="password"
+              data-testid="register-password"
               type="password"
               autocomplete="new-password"
               required
@@ -115,6 +120,7 @@
             </label>
             <input
               id="confirmPassword"
+              data-testid="register-confirm-password"
               type="password"
               autocomplete="new-password"
               required
@@ -138,6 +144,7 @@
             </label>
             <input
               id="fullName"
+              data-testid="register-full-name"
               type="text"
               autocomplete="name"
               required
@@ -151,6 +158,7 @@
             </label>
             <input
               id="phone"
+              data-testid="register-phone"
               type="tel"
               autocomplete="tel"
               required
@@ -164,6 +172,7 @@
             </label>
             <select
               id="country"
+              data-testid="register-country"
               required
               bind:value={form.country}
               class="field"
@@ -180,6 +189,7 @@
             </label>
             <input
               id="city"
+              data-testid="register-city"
               type="text"
               required
               bind:value={form.city}
@@ -192,6 +202,7 @@
             </label>
             <input
               id="postalCode"
+              data-testid="register-postal-code"
               type="text"
               autocomplete="postal-code"
               required
@@ -205,6 +216,7 @@
             </label>
             <input
               id="street"
+              data-testid="register-street"
               type="text"
               autocomplete="street-address"
               required
@@ -216,6 +228,7 @@
       </fieldset>
 
       <button
+        data-testid="register-submit"
         type="submit"
         disabled={loading}
         class="btn btn-primary w-full"
