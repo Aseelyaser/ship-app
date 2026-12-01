@@ -65,7 +65,10 @@
   <div class="max-w-2xl w-full space-y-8">
     <div>
       <span class="mx-auto block w-14 text-primary"><QacartMark /></span>
-      <h1 class="mt-6 text-center text-3xl font-extrabold text-foreground font-display">
+      <h1
+        data-testid="register-heading"
+        class="mt-6 text-center text-3xl font-extrabold text-foreground font-display"
+      >
         {t('auth.registerTitle')}
       </h1>
     </div>
