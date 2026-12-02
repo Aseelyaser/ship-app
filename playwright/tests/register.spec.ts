@@ -15,22 +15,26 @@ test('a user can register successfully', async ({ page }) => {
     street: 'Test Street 123',
   }
 
-const registerPage = new RegisterPage(page)
+  const registerPage = new RegisterPage(page)
   const homePage = new HomePage(page)
 
-  // Navigate to registration
-  await registerPage.goto()
+  await test.step('Open the registration page', async () => {
+    await registerPage.goto()
+  }, { box: true })
 
-  // Verify registration page
-  await expect(registerPage.container).toBeVisible()
-  await expect(registerPage.heading).toHaveText('Create a New Account')
+  await test.step('Verify the registration page is displayed', async () => {
+    await expect(registerPage.container).toBeVisible()
+    await expect(registerPage.heading).toHaveText('Create a New Account')
+  }, { box: true })
 
-  // Fill and submit registration form
-  await registerPage.fillForm(registrationData)
-  await registerPage.submit()
+  await test.step('Complete and submit the registration form', async () => {
+    await registerPage.fillForm(registrationData)
+    await registerPage.submit()
+  }, { box: true })
 
-  // Verify successful registration
-  await expect(page).toHaveURL('http://localhost:3000/')
-  await expect(homePage.heading).toBeVisible()
-  await expect(homePage.heading).toHaveText('Create a New Shipment')
+  await test.step('Verify successful registration', async () => {
+    await expect(page).toHaveURL('http://localhost:3000/')
+    await expect(homePage.heading).toBeVisible()
+    await expect(homePage.heading).toHaveText('Create a New Shipment')
+  }, { box: true })
 })
